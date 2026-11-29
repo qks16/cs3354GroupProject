@@ -28,6 +28,7 @@ public class MazeGUI extends JFrame {
 		add(infoPanel, BorderLayout.NORTH);
 		add(gamePanel, BorderLayout.CENTER);
 
+
 		// Handle Keyboard Input
 		addKeyListener(new KeyAdapter() {
 			@Override
@@ -36,10 +37,10 @@ public class MazeGUI extends JFrame {
 					return;
 
 				switch (e.getKeyCode()) {
-					case KeyEvent.VK_UP -> engine.movePlayer(-1, 0);
-					case KeyEvent.VK_DOWN -> engine.movePlayer(1, 0);
-					case KeyEvent.VK_LEFT -> engine.movePlayer(0, -1);
-					case KeyEvent.VK_RIGHT -> engine.movePlayer(0, 1);
+					case KeyEvent.VK_UP -> {engine.movePlayer(-1, 0); infoPanel.setInfoSteps(engine.getStepCounterSteps());}
+					case KeyEvent.VK_DOWN -> {engine.movePlayer(1, 0); infoPanel.setInfoSteps(engine.getStepCounterSteps());}
+					case KeyEvent.VK_LEFT -> {engine.movePlayer(0, -1); infoPanel.setInfoSteps(engine.getStepCounterSteps());}
+					case KeyEvent.VK_RIGHT -> {engine.movePlayer(0, 1); infoPanel.setInfoSteps(engine.getStepCounterSteps()); }
 				}
 				gamePanel.repaint();
 
@@ -54,6 +55,11 @@ public class MazeGUI extends JFrame {
 					// Optional: Disable engine to prevent movement after win
 					engine = null;
 					resetItem.setEnabled(false);
+				}
+
+				// Check for key collection
+				if(engine.playerHasKey()) {
+					infoPanel.setInfoKey(engine.getkeyInfo());
 				}
 			}
 		});
@@ -92,6 +98,7 @@ public class MazeGUI extends JFrame {
 			resetItem.setEnabled(true);
 			gamePanel.setBoard(currentBoard);
 			gamePanel.repaint();
+			infoPanel.setInfoKey(false);
 		}
 	}
 
@@ -101,6 +108,7 @@ public class MazeGUI extends JFrame {
 			engine = new GameEngine(currentBoard);
 			gamePanel.setBoard(currentBoard);
 			gamePanel.repaint();
+			infoPanel.setInfoKey(false);
 		}
 	}
 
@@ -108,6 +116,7 @@ public class MazeGUI extends JFrame {
 	private class InfoPanel extends JPanel {
 		private JLabel infoSteps;
 		private JLabel infoCoins;
+		private JLabel infoKey;
 
 		public InfoPanel() {
 			this.setLayout(new FlowLayout());
@@ -122,6 +131,8 @@ public class MazeGUI extends JFrame {
 			// setText
 			infoCoins = new JLabel("0");
 			this.add(infoCoins);
+			infoKey = new JLabel(" ");
+			this.add(infoKey);
 		}
 
 		public void setInfoSteps(int remainingSteps) {
@@ -138,6 +149,15 @@ public class MazeGUI extends JFrame {
 
 		public int getInfoCoins() {
 			return Integer.parseInt(this.infoCoins.getText());
+		}
+
+		public void setInfoKey(boolean hasKey) {
+			if (hasKey) {
+				this.infoKey.setText("Key");
+			}
+			else {
+				this.infoKey.setText(" ");
+			}
 		}
 	}
 
@@ -170,6 +190,8 @@ public class MazeGUI extends JFrame {
 				case 0 -> g.setColor(Color.LIGHT_GRAY); // Floor
 				case 1 -> g.setColor(Color.DARK_GRAY); // Wall
 				case 2 -> g.setColor(Color.YELLOW); // Coin
+				case 3 -> g.setColor(Color.GREEN); // Chest
+				case 4 -> g.setColor(Color.ORANGE); // Key
 				case 5 -> g.setColor(Color.MAGENTA); // Exit
 				case 6 -> g.setColor(Color.BLUE); // Player
 				default -> g.setColor(Color.BLACK);

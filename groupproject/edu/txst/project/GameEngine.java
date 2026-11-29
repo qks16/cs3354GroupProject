@@ -4,13 +4,19 @@ public class GameEngine {
 	private Board board;
 	private int playerRow;
 	private int playerCol;
+
 	private int exitRow;
 	private int exitCol;
+
+	private int keyRow;
+	private int keyCol;
 
 	// Cell Type Constants
 	private static final int FLOOR = 0;
 	private static final int WALL = 1;
 	private static final int COIN = 2;
+	private static final int KEY = 3;
+	private static final int CHEST = 4;
 	private static final int EXIT = 5;
 	private static final int PLAYER = 6;
 
@@ -18,14 +24,23 @@ public class GameEngine {
 		this.board = board;
 		findPlayer();
 		findExit();
+		findKey();
 	}
 
 	public boolean playerWins() {
+		return playerRow == exitRow && playerCol == exitCol; //win condition bug: fixed
+	}
+
+	public boolean playerHasKey() {
+		if (playerRow == keyRow && playerCol == keyCol) {
+			board.keyInfo.setKeyInfo(true);
+			return true;
+		}
 		return false;
 	}
 
 	private void findPlayer() {
-		for (int r = 0; r < 5; r++) {
+		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
 				if (board.getCell(r, c) == PLAYER) {
 					playerRow = r;
@@ -37,11 +52,23 @@ public class GameEngine {
 	}
 
 	private void findExit() {
-		for (int r = 0; r < 5; r++) {
+		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
 				if (board.getCell(r, c) == EXIT) {
 					exitRow = r;
 					exitCol = c;
+					return;
+				}
+			}
+		}
+	}
+
+	private void findKey() {
+		for (int r = 0; r < 6; r++) {
+			for (int c = 0; c < 10; c++) {
+				if (board.getCell(r, c) == KEY) {
+					keyRow = r;
+					keyCol = c;
 					return;
 				}
 			}
@@ -60,7 +87,7 @@ public class GameEngine {
 		int targetCell = board.getCell(targetRow, targetCol);
 
 		// Check for Walls or Out of Bounds
-		if (targetCell == WALL || targetCell == -1) {
+		if (targetCell == WALL || targetCell == -1 || (targetCell == CHEST && !board.keyInfo.hasKey())) {
 			return; // Movement blocked
 		}
 
@@ -69,10 +96,20 @@ public class GameEngine {
 		// Note: For simplicity, this engine assumes player replaces the cell.
 		// If you want "Player on Goal", you'd add a 6th constant.
 		board.setCell(playerRow, playerCol, FLOOR);
-
 		playerRow = targetRow;
 		playerCol = targetCol;
 		board.setCell(playerRow, playerCol, PLAYER);
 
+		board.stepCounter.increaseSteps(); // Increment step counter
+
 	}
+
+	public int getStepCounterSteps() {
+		return board.stepCounter.getSteps();
+	}
+
+	public boolean getkeyInfo() {
+		return board.keyInfo.hasKey();
+	}
+
 }
