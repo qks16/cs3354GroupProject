@@ -190,8 +190,8 @@ public class MazeGUI extends JFrame {
 				case 0 -> g.setColor(Color.LIGHT_GRAY); // Floor
 				case 1 -> g.setColor(Color.DARK_GRAY); // Wall
 				case 2 -> g.setColor(Color.YELLOW); // Coin
-				case 3 -> g.setColor(Color.GREEN); // Chest
-				case 4 -> g.setColor(Color.ORANGE); // Key
+				case 3 -> g.setColor(Color.GREEN); // Key
+				case 4 -> g.setColor(Color.ORANGE); // Chest
 				case 5 -> g.setColor(Color.MAGENTA); // Exit
 				case 6 -> g.setColor(Color.BLUE); // Player
 				default -> g.setColor(Color.BLACK);
