@@ -8,8 +8,8 @@ public class GameEngine {
 	private int exitRow;
 	private int exitCol;
 
-	private int keyRow;
-	private int keyCol;
+	private int keyRow = -1;
+	private int keyCol = -1;
 
 	// Cell Type Constants
 	private static final int FLOOR = 0;
