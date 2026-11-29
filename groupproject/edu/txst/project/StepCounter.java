@@ -15,7 +15,7 @@ public class StepCounter {
 		steps = 0;
 	}
 
-	public StepCounter() {
+	public void setStepCounter() {
 		steps = 0;
 	}
 }

@@ -5,6 +5,7 @@ public class Board implements Cloneable {
 	private final int ROWS = 6;
 	private Integer[][] grid;
 	public StepCounter stepCounter;
+	public keyInfo keyInfo;
 
 	public Board() {
 		this.grid = new Integer[ROWS][COLUMNS];
@@ -12,6 +13,10 @@ public class Board implements Cloneable {
 
 	public void setStepCounter() {
 		stepCounter = new StepCounter();
+	}
+
+	public void setKeyInfo() {
+		keyInfo = new keyInfo();
 	}
 
 	// Define the value of a particular cell
@@ -33,6 +38,7 @@ public class Board implements Cloneable {
 	public Board clone() {
 		Board copy = new Board();
 		copy.setStepCounter();
+		copy.setKeyInfo();
 		for (int r = 0; r < ROWS; r++) {
 			for (int c = 0; c < COLUMNS; c++) {
 				copy.setCell(r, c, this.grid[r][c]);
