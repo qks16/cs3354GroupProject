@@ -6,6 +6,9 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
 
+/**
+ * A class to create the graphical user interface for the maze game. It handles rendering the game board, displaying player information, and managing user input.
+ */
 public class MazeGUI extends JFrame {
 	private Board originalBoard;
 	private Board currentBoard;
@@ -15,6 +18,9 @@ public class MazeGUI extends JFrame {
 	private JMenuItem resetItem;
 	private int stepCounter;
 
+	/**
+	 * Constructor for the MazeGUI. It initializes the GUI components, sets up the game panel and info panel, and handles keyboard input for player movement.
+	 */
 	public MazeGUI() {
 		setTitle("16-Bit Maze");
 		setSize(640, 480); // Adjusted for 10x5 grid with scaling
@@ -112,12 +118,17 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
-	// Inner class for information panel
+	/**
+	 * Inner class for information panel. it displays the number of steps taken, coins collected, and whether the player has the key at the top of the window.
+	 */
 	private class InfoPanel extends JPanel {
 		private JLabel infoSteps;
 		private JLabel infoCoins;
 		private JLabel infoKey;
 
+		/**
+		 * Constructor for the InfoPanel. It initializes the labels for steps, coins, and key status.
+		 */
 		public InfoPanel() {
 			this.setLayout(new FlowLayout());
 			this.add(new JLabel("Steps: "));
@@ -135,22 +146,47 @@ public class MazeGUI extends JFrame {
 			this.add(infoKey);
 		}
 
+		/**
+		 * Sets the number of steps taken by the player shown in the info panel.
+		 *
+		 * @param remainingSteps The number of steps taken.
+		 */
 		public void setInfoSteps(int remainingSteps) {
 			this.infoSteps.setText(Integer.toString(remainingSteps));
 		}
 
+		/**
+		 * Returns the number of steps taken by the player shown in the info panel.
+		 *
+		 * @return The number of steps taken.
+		 */
 		public int getInfoSteps() {
 			return Integer.parseInt(this.infoSteps.getText());
 		}
 
+		/**
+		 * Sets the number of coins collected by the player shown in the info panel.
+		 *
+		 * @param infoCoins The number of coins collected.
+		 */
 		public void setInfoCoins(int infoCoins) {
 			this.infoCoins.setText(Integer.toString(infoCoins));
 		}
 
+		/**
+		 * Returns the number of coins collected by the player shown in the info panel.
+		 *
+		 * @return The number of coins collected.
+		 */
 		public int getInfoCoins() {
 			return Integer.parseInt(this.infoCoins.getText());
 		}
 
+		/**
+		 * Sets the key information to be shown for the player. If the player has the key, it displays "Key"; otherwise, it displays a blank space.
+		 *
+		 * @param hasKey true if the player has the key, false otherwise.
+		 */
 		public void setInfoKey(boolean hasKey) {
 			if (hasKey) {
 				this.infoKey.setText("Key");
@@ -161,11 +197,18 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
-	// Inner class for custom rendering
+	/**
+	 * Inner class for custom rendering. It draws the game board based on the current state of the board, using different colors to represent different types of tiles (e.g., floor, wall, coin, chest, key, exit, player).
+	 */
 	private class GamePanel extends JPanel {
 		private Board board;
 		private final int TILE_SIZE = 64; // Scale up for visibility
 
+		/**
+		 * Sets the current board to be rendered in the game panel.
+		 *
+		 * @param board The current game board.
+		 */
 		public void setBoard(Board board) {
 			this.board = board;
 		}
@@ -202,6 +245,11 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
+/**
+	 * Main method to launch the MazeGUI application. It creates an instance of MazeGUI and makes it visible.
+	 *
+	 * @param args Command-line arguments (not used).
+	 */
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> new MazeGUI().setVisible(true));
 	}

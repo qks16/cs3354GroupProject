@@ -1,5 +1,8 @@
 package edu.txst.project;
 
+/**
+ * A class to manage the game engine logic. It provides methods to handle player movement, win conditions, and key collection.
+ */
 public class GameEngine {
 	private Board board;
 	private int playerRow;
@@ -20,6 +23,11 @@ public class GameEngine {
 	private static final int EXIT = 5;
 	private static final int PLAYER = 6;
 
+	/**
+	 * Constructor for the GameEngine. It initializes the game engine with the provided board and locates the player, exit, and key positions.
+	 * 
+	 * @param board The game board.
+	 */
 	public GameEngine(Board board) {
 		this.board = board;
 		findPlayer();
@@ -27,10 +35,21 @@ public class GameEngine {
 		findKey();
 	}
 
+	/**
+	 * Checks if the player has reached the exit position.
+	 * 
+	 * @return true if the player is at the exit position, false otherwise.
+	 */
 	public boolean playerWins() {
 		return playerRow == exitRow && playerCol == exitCol; //win condition bug: fixed
 	}
 
+	/**
+	 * Checks if the player has the key for the current level based on if their current position is the same as the key's position.
+	 * if so, it sets the keyInfo to true.
+	 * 
+	 * @return true if the player has the key by reaching the key position, false otherwise.
+	 */
 	public boolean playerHasKey() {
 		if (playerRow == keyRow && playerCol == keyCol) {
 			board.keyInfo.setKeyInfo(true);
@@ -39,6 +58,9 @@ public class GameEngine {
 		return false;
 	}
 
+	/**
+	 * scans through the boards grid to find the player's position and saves the position by updating playerRow and playerCol.
+	 */
 	private void findPlayer() {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
@@ -51,6 +73,9 @@ public class GameEngine {
 		}
 	}
 
+	/**
+	 * scans through the boards grid to find the exit's position and saves the position by updating exitRow and exitCol.
+	 */
 	private void findExit() {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
@@ -63,6 +88,9 @@ public class GameEngine {
 		}
 	}
 
+	/**
+	 * scans through the boards grid to find the key's position and saves the position by updating keyRow and keyCol.
+	 */
 	private void findKey() {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
@@ -104,10 +132,20 @@ public class GameEngine {
 
 	}
 
+	/**
+	 * Returns the current number of steps taken by the player tracked by the board's step counter class object.
+	 * 
+	 * @return The number of steps taken as listed by the board's step counter class object.
+	 */
 	public int getStepCounterSteps() {
 		return board.stepCounter.getSteps();
 	}
 
+	/**
+	 * Returns whether the player has the key or not based on the board's key info class object.
+	 * 
+	 * @return true if the player has the key, false otherwise. as listed by the board's key info class object.
+	 */
 	public boolean getkeyInfo() {
 		return board.keyInfo.hasKey();
 	}
