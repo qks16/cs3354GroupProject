@@ -7,7 +7,7 @@ public class GameEngine {
 	private Board board;
 	private int playerRow;
 	private int playerCol;
-	private inc coints;
+	private inc coins;
 
 	private int exitRow;
 	private int exitCol;
@@ -125,7 +125,7 @@ public class GameEngine {
 		}else if (targetCell == CHEST) 
 		{
 			coins += 3;
-		}else if (targetCell == KEY)
+		}else if (targetCell == KEY) {
 			board.keyInfo.setKeyInfo(true);
 		}
 		// Move the Player
