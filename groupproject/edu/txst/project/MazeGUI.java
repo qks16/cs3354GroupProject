@@ -57,16 +57,11 @@ public class MazeGUI extends JFrame {
 					engine = null;
 					resetItem.setEnabled(false);
 					JOptionPane.showMessageDialog(MazeGUI.this,
-							"Congratulations! You found the exit.\nYour got "
-									+ infoPanel.getInfoSteps() * 1 + infoPanel.getInfoCoins()
-									+ "points",
+							"Congratulations! You found the exit.\n Your final Score: "
+									+ score + "points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
 				}
 
-				// Check for key collection
-				if(engine.playerHasKey()) {
-					infoPanel.setInfoKey(engine.getkeyInfo());
-				}
 			}
 		});
 	}
@@ -114,7 +109,7 @@ public class MazeGUI extends JFrame {
 			engine = new GameEngine(currentBoard);
 			gamePanel.setBoard(currentBoard);
 			gamePanel.repaint();
-			refreshInfo()
+			refreshInfo();
 		}
 	}
 
