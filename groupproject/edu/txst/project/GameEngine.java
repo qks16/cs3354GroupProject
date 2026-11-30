@@ -7,6 +7,7 @@ public class GameEngine {
 	private Board board;
 	private int playerRow;
 	private int playerCol;
+	private inc coints;
 
 	private int exitRow;
 	private int exitCol;
@@ -118,7 +119,15 @@ public class GameEngine {
 		if (targetCell == WALL || targetCell == -1 || (targetCell == CHEST && !board.keyInfo.hasKey())) {
 			return; // Movement blocked
 		}
-
+		if (targetCell == COIN)
+		{
+			coins++;
+		}else if (targetCell == CHEST) 
+		{
+			coins += 3;
+		}else if (targetCell == KEY)
+			board.keyInfo.setKeyInfo(true);
+		}
 		// Move the Player
 		// Current position becomes Floor (or Goal if player was standing on one)
 		// Note: For simplicity, this engine assumes player replaces the cell.
@@ -130,6 +139,15 @@ public class GameEngine {
 
 		board.stepCounter.increaseSteps(); // Increment step counter
 
+	}
+	/** @return Coins collected during this level, including chest rewards. */
+	public int getCoins() {
+   		 return coins;
+	}
+
+	/** @return Five points per coin minus one point per successful step. */
+	public int getScore() {
+   		 return coins * 5 - getStepCounterSteps();
 	}
 
 	/**
