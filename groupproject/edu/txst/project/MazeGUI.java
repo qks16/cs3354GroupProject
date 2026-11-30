@@ -48,19 +48,19 @@ public class MazeGUI extends JFrame {
 					case KeyEvent.VK_LEFT -> {engine.movePlayer(0, -1); infoPanel.setInfoSteps(engine.getStepCounterSteps());}
 					case KeyEvent.VK_RIGHT -> {engine.movePlayer(0, 1); infoPanel.setInfoSteps(engine.getStepCounterSteps()); }
 				}
+				refreshInfo();
 				gamePanel.repaint();
 
 				// Check for victory
 				if (engine.playerWins()) {
+					int score = engine.getScore();
+					engine = null;
+					resetItem.setEnabled(false);
 					JOptionPane.showMessageDialog(MazeGUI.this,
 							"Congratulations! You found the exit.\nYour got "
 									+ infoPanel.getInfoSteps() * 1 + infoPanel.getInfoCoins()
 									+ "points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
-
-					// Optional: Disable engine to prevent movement after win
-					engine = null;
-					resetItem.setEnabled(false);
 				}
 
 				// Check for key collection
@@ -98,14 +98,14 @@ public class MazeGUI extends JFrame {
 
 			// Load and Store
 			originalBoard = loader.load(selectedFile.getAbsolutePath());
-			currentBoard = originalBoard.clone();
-			engine = new GameEngine(currentBoard);
-
+			resetGame();
 			resetItem.setEnabled(true);
-			gamePanel.setBoard(currentBoard);
-			gamePanel.repaint();
-			infoPanel.setInfoKey(false);
 		}
+	}
+	private void refreshInfo(){
+		infoPanel.setInfoSteps(engine.getStepCounterSteps());
+		infoPanel.setInfoCoins(engine.getCoins());
+		infoPanel.setInfoKey(engine.getkeyInfo());
 	}
 
 	private void resetGame() {
@@ -114,7 +114,7 @@ public class MazeGUI extends JFrame {
 			engine = new GameEngine(currentBoard);
 			gamePanel.setBoard(currentBoard);
 			gamePanel.repaint();
-			infoPanel.setInfoKey(false);
+			refreshInfo()
 		}
 	}
 
