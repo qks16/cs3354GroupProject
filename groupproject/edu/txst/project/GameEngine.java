@@ -7,7 +7,7 @@ public class GameEngine {
 	private Board board;
 	private int playerRow;
 	private int playerCol;
-	private inc coins;
+	private int coins;
 
 	private int exitRow;
 	private int exitCol;
