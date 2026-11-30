@@ -10,6 +10,7 @@ public class CSVBoardLoader implements BoardLoader {
 	public Board load(String filename) {
 		Board board = new Board();
 		board.setStepCounter();
+		board.setKeyInfo();
 		String line;
 		int row = 0;
 
