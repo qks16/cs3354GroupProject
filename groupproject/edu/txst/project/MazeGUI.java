@@ -58,7 +58,7 @@ public class MazeGUI extends JFrame {
 					resetItem.setEnabled(false);
 					JOptionPane.showMessageDialog(MazeGUI.this,
 							"Congratulations! You found the exit.\n Your final Score: "
-									+ score + "points",
+									+ score + " points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
 				}
 
